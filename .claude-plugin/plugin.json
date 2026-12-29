@@ -1,0 +1,7 @@
+{
+  "name": "game-design-skills",
+  "version": "1.0.0",
+  "description": "Skills for designing and building games: core systems, game feel, player guidance, levels, environments, Blender assets, and three genre guides.",
+  "author": { "name": "Perzivol" },
+  "keywords": ["game-design", "level-design", "game-feel", "blender", "unreal-engine"]
+}

@@ -1,0 +1,45 @@
+{
+  "name": "Harbor Street Savings",
+  "player_speed": 4.5,
+  "carry_speed_factor": 0.6,
+  "floor_height": 4.0,
+  "rooms": [
+    {"id": "street", "label": "Street", "x": 0, "y": 16, "w": 32, "h": 6, "zone": "safe", "tags": ["spawn"]},
+    {"id": "alley", "label": "Alley (van)", "x": 32, "y": 0, "w": 6, "h": 22, "zone": "safe", "tags": ["exit"]},
+    {"id": "lobby", "label": "Lobby", "x": 8, "y": 6, "w": 16, "h": 10, "zone": "public"},
+    {"id": "tellers", "label": "Teller Line", "x": 8, "y": 0, "w": 16, "h": 6, "zone": "private"},
+    {"id": "manager", "label": "Manager", "x": 0, "y": 6, "w": 8, "h": 10, "zone": "private", "grants": 1},
+    {"id": "back_office", "label": "Back Office", "x": 0, "y": 0, "w": 8, "h": 6, "zone": "private"},
+    {"id": "security", "label": "Security", "x": 24, "y": 0, "w": 8, "h": 6, "zone": "secure", "tier": 1},
+    {"id": "break_room", "label": "Break Room", "x": 24, "y": 6, "w": 8, "h": 10, "zone": "private"},
+    {"id": "antechamber", "label": "Vault Lobby", "x": 8, "y": 0, "w": 8, "h": 6, "floor": -1, "zone": "secure", "tier": 1},
+    {"id": "vault", "label": "Vault", "x": 16, "y": 0, "w": 8, "h": 6, "floor": -1, "zone": "secure", "tier": 1, "tags": ["objective"]},
+    {"id": "tunnel", "label": "Service Tunnel", "x": 0, "y": 6, "w": 30, "h": 4, "floor": -1, "zone": "private"},
+    {"id": "garage", "label": "Garage (car)", "x": 30, "y": 6, "w": 8, "h": 10, "floor": -1, "zone": "safe", "tags": ["exit"]}
+  ],
+  "links": [
+    {"a": "street", "b": "lobby"},
+    {"a": "street", "b": "alley", "type": "opening"},
+    {"a": "lobby", "b": "tellers"},
+    {"a": "lobby", "b": "manager"},
+    {"a": "lobby", "b": "break_room"},
+    {"a": "manager", "b": "back_office"},
+    {"a": "back_office", "b": "tellers"},
+    {"a": "tellers", "b": "security", "tier": 1},
+    {"a": "security", "b": "break_room", "tier": 1},
+    {"a": "break_room", "b": "alley"},
+    {"a": "tellers", "b": "antechamber", "type": "stairs", "tier": 1},
+    {"a": "antechamber", "b": "vault", "tier": 1},
+    {"a": "antechamber", "b": "tunnel", "tier": 1},
+    {"a": "back_office", "b": "tunnel", "type": "stairs"},
+    {"a": "vault", "b": "tunnel", "hidden": true, "width": 2.0, "tier": 1},
+    {"a": "tunnel", "b": "garage"},
+    {"a": "garage", "b": "street", "type": "path"}
+  ],
+  "random": [
+    {"name": "vault_keycard", "slots": ["manager", "back_office", "break_room", "security"], "pick": 1},
+    {"name": "camera_layout", "variants": 4},
+    {"name": "vault_door_type", "variants": 3},
+    {"name": "escape", "slots": ["alley", "garage"], "pick": 1}
+  ]
+}

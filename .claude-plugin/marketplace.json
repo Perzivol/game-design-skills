@@ -1,0 +1,12 @@
+{
+  "name": "perzivol-game-skills",
+  "description": "Game design skills for Claude by Perzivol.",
+  "owner": { "name": "Perzivol" },
+  "plugins": [
+    {
+      "name": "game-design-skills",
+      "source": "./",
+      "description": "Eleven skills for designing and building games of any genre."
+    }
+  ]
+}
